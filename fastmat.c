@@ -51,7 +51,8 @@ void fmat_free(Fmat *m) {
 #define FMAT_INTERNAL static
 #endif
 
-FMAT_INTERNAL fmat_err fmat_mul_naive(Fmat a, Fmat b, Fmat *c) {
+#ifdef FASTMAT_BENCH
+fmat_err fmat_mul_naive(Fmat a, Fmat b, Fmat *c) {
     fmat_err validation_state = validate_mul(a, b, c);
     if (validation_state != FMAT_OK)
         return validation_state;
@@ -67,6 +68,7 @@ FMAT_INTERNAL fmat_err fmat_mul_naive(Fmat a, Fmat b, Fmat *c) {
     }
     return FMAT_OK;
 }
+#endif
 
 FMAT_INTERNAL fmat_err fmat_mul_ikj(Fmat a, Fmat b, Fmat *c) {
     fmat_err validation_state = validate_mul(a, b, c);
