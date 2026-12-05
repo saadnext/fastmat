@@ -91,6 +91,13 @@ After running `make lib`, link your project with:
 gcc -std=c11 -O3 -fopenmp main.c -L. -lfastmat -o app -lm
 ```
 
+To build and link single-precision (`float`) instead of the default `double`:
+
+```bash
+make clean && make TYPE=float lib
+gcc -std=c11 -O3 -fopenmp -DFAST_MAT_TYPE=float main.c -L. -lfastmat -o app -lm
+```
+
 ### Platform Notes
 
 - **macOS (Apple Clang):** Apple's default compiler does not include OpenMP out of the box. Build single-threaded without OpenMP by overriding `OMP`:

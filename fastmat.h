@@ -10,6 +10,23 @@
 
 typedef FAST_MAT_TYPE fmat_type;
 
+/* Mangle public symbols with FAST_MAT_TYPE to prevent float/double ABI mismatches */
+#define FMAT_CONCAT_INNER(a, b) a##_##b
+#define FMAT_CONCAT(a, b) FMAT_CONCAT_INNER(a, b)
+
+#define fmat_create FMAT_CONCAT(fmat_create, FAST_MAT_TYPE)
+#define fmat_free FMAT_CONCAT(fmat_free, FAST_MAT_TYPE)
+#define fmat_mul FMAT_CONCAT(fmat_mul, FAST_MAT_TYPE)
+#define fmat_eye FMAT_CONCAT(fmat_eye, FAST_MAT_TYPE)
+#define fmat_add FMAT_CONCAT(fmat_add, FAST_MAT_TYPE)
+#define fmat_sub FMAT_CONCAT(fmat_sub, FAST_MAT_TYPE)
+#define fmat_scale FMAT_CONCAT(fmat_scale, FAST_MAT_TYPE)
+#define fmat_transpose FMAT_CONCAT(fmat_transpose, FAST_MAT_TYPE)
+#define fmat_mul_naive FMAT_CONCAT(fmat_mul_naive, FAST_MAT_TYPE)
+#define fmat_mul_ikj FMAT_CONCAT(fmat_mul_ikj, FAST_MAT_TYPE)
+#define fmat_mul_tiled FMAT_CONCAT(fmat_mul_tiled, FAST_MAT_TYPE)
+#define fmat_mul_omp FMAT_CONCAT(fmat_mul_omp, FAST_MAT_TYPE)
+
 typedef enum { FMAT_OK = 0, FMAT_ERR_NULL, FMAT_ERR_DIM, FMAT_ERR_ALIAS } fmat_err;
 
 typedef struct {

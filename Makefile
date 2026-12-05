@@ -1,7 +1,8 @@
 CC = gcc
-CFLAGS = -std=c11 -Wall -Wextra -Wpedantic -fopenmp
+TYPE ?= double
+CFLAGS = -std=c11 -Wall -Wextra -Wpedantic -fopenmp -DFAST_MAT_TYPE=$(TYPE)
 
-.PHONY: all test bench clean
+.PHONY: all lib test bench clean
 
 all: lib test bench
 
@@ -18,4 +19,5 @@ bench: bench.c fastmat.c fastmat.h
 	./bench
 
 clean:
-	rm -f test bench
+	rm -f test bench fastmat.o libfastmat.a
+
